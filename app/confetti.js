@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Confetti from "react-confetti";
+import dynamic from "next/dynamic";
+
+// Carrega react-confetti sob demanda, mantendo-o fora do bundle inicial
+// (efeito puramente cosmético, disparado só após o carregamento da página).
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 // Dispara confete uma única vez ao carregar a página.
 export default function ConfettiOnLoad() {
