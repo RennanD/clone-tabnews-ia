@@ -1,0 +1,13 @@
+# Artefatos de build e dependências
+.next/
+out/
+build/
+node_modules/
+
+# Tooling de agentes (vendorizado)
+.agents/
+.claude/
+
+# Arquivos gerados / lockfiles
+pnpm-lock.yaml
+next-env.d.ts

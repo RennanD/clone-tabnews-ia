@@ -10,20 +10,19 @@ const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 // Dispara confete uma única vez ao carregar a página.
 export default function ConfettiOnLoad() {
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [run, setRun] = useState(false);
 
   useEffect(() => {
     const update = () =>
       setSize({ width: window.innerWidth, height: window.innerHeight });
 
     update();
-    setRun(true);
 
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  if (!run) return null;
+  // Só renderiza após medir a janela (evita render no estado inicial 0x0).
+  if (size.width === 0) return null;
 
   return (
     <Confetti
