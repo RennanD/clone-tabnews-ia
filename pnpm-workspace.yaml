@@ -1,4 +1,7 @@
 allowBuilds:
+  esbuild: true
   sharp: true
+ignoreScripts: false
 onlyBuiltDependencies:
   - sharp
+  - esbuild

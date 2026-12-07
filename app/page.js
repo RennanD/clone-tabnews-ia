@@ -74,7 +74,7 @@ export default async function Home() {
 
   return (
     <main style={styles.main}>
-      <span style={styles.badge}>🚧 Em construção</span>
+      <span style={styles.badge}>🚧 Em breve</span>
 
       <p style={styles.lead}>
         Estamos neste exato momento construindo o TabNews, um lugar na internet
