@@ -8,6 +8,23 @@ jobs:
     name: Build e testes (Vitest)
     runs-on: ubuntu-latest
 
+    # Os testes e2e acessam o banco de verdade; sobe um PostgreSQL como service
+    # container, acessível em localhost:5433 (mesma porta do .env.development).
+    services:
+      postgres:
+        image: postgres:19.0-alpine
+        env:
+          POSTGRES_USER: local_user
+          POSTGRES_PASSWORD: local_password
+          POSTGRES_DB: local_db
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U local_user -d local_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
