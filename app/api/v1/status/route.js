@@ -8,9 +8,7 @@ export async function GET() {
   const updatedAt = new Date().toISOString();
 
   const versionResult = await database.query("SHOW server_version;");
-  // BUG PROPOSITAL: ignora a versão real e devolve uma errada de propósito,
-  // para validar que o CI pega o erro.
-  const databaseVersion = versionResult.rows[0].server_version + "-errado";
+  const databaseVersion = versionResult.rows[0].server_version;
 
   const maxConnectionsResult = await database.query("SHOW max_connections;");
   const databaseMaxConnections = Number(
