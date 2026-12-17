@@ -13,7 +13,7 @@ config({ path: ".env.development" });
 function getClientConfiguration() {
   if (process.env.DATABASE_URL) {
     return {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: normalizeConnectionString(process.env.DATABASE_URL),
       ssl: getSSLConfiguration(),
     };
   }
@@ -28,15 +28,34 @@ function getClientConfiguration() {
   };
 }
 
+// As URLs do Neon vêm com `?sslmode=require`. Segundo a doc do `pg`, qualquer
+// `sslmode` na connection string substitui o objeto `ssl` passado na config
+// (voltando a `rejectUnauthorized: true`). Removemos o parâmetro para que a
+// nossa configuração de SSL abaixo seja a que vale. Se a URL for inválida,
+// devolvemos ela como está e deixamos o pg reportar o erro.
+function normalizeConnectionString(connectionString) {
+  try {
+    const url = new URL(connectionString);
+    url.searchParams.delete("sslmode");
+    return url.toString();
+  } catch {
+    return connectionString;
+  }
+}
+
 // Bancos gerenciados (ex.: Neon) exigem SSL; o Postgres local em Docker não
 // oferece. Se um certificado da autoridade for informado via POSTGRES_CA,
-// usamos ele; caso contrário, habilitamos SSL sempre que houver DATABASE_URL.
+// usamos ele (verificação completa da cadeia). Caso contrário, com DATABASE_URL
+// habilitamos SSL sem validar a cadeia (`rejectUnauthorized: false`): provedores
+// como o Neon costumam apresentar um certificado que a cadeia padrão do Node não
+// valida, o que faria a conexão falhar (`self-signed certificate in certificate
+// chain`). A conexão continua criptografada.
 function getSSLConfiguration() {
   if (process.env.POSTGRES_CA) {
     return { ca: process.env.POSTGRES_CA };
   }
 
-  return process.env.DATABASE_URL ? true : false;
+  return process.env.DATABASE_URL ? { rejectUnauthorized: false } : false;
 }
 
 // Executa uma única query e encerra a conexão. Simples e suficiente para o
