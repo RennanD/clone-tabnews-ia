@@ -15,11 +15,12 @@ export async function GET() {
     maxConnectionsResult.rows[0].max_connections,
   );
 
-  const databaseName = process.env.POSTGRES_DB;
-  const openConnectionsResult = await database.query({
-    text: "SELECT count(*)::int FROM pg_stat_activity WHERE datname = $1;",
-    values: [databaseName],
-  });
+  // Usamos current_database() em vez de uma variável de ambiente para o nome do
+  // banco: assim funciona tanto com credenciais separadas quanto com uma
+  // DATABASE_URL (preview/produção), sem depender de POSTGRES_DB estar definido.
+  const openConnectionsResult = await database.query(
+    "SELECT count(*)::int FROM pg_stat_activity WHERE datname = current_database();",
+  );
   const databaseOpenConnections = openConnectionsResult.rows[0].count;
 
   return Response.json({
