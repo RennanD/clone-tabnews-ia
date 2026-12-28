@@ -26,6 +26,18 @@ Este projeto usa **pnpm** (o `preinstall` bloqueia outros gerenciadores).
   `infra/database.js` via `dotenv`. Antes de rodar os testes, suba o banco com
   `pnpm services:up`.
 
+## Fluxo de trabalho (GitHub Flow)
+
+- Seguir o **GitHub Flow**: toda alteração entra por um Pull Request, nunca
+  commitando direto na `main`.
+- Sempre partir da `main` atualizada antes de criar uma branch:
+  `git checkout main && git pull origin main`.
+- Criar uma branch descritiva a partir da `main` para cada tarefa
+  (ex.: `feat/...`, `fix/...`, `docs/...`).
+- Commitar, dar `push` da branch, abrir o PR para a `main` e, após o merge,
+  **apagar a branch local e a remota**:
+  `git branch -d <branch> && git push origin --delete <branch>`.
+
 ## Convenções
 
 - Rotas ficam em `app/`; cada rota é uma pasta com um `page.js`.
