@@ -37,6 +37,7 @@
     "*.{json,css,md}": "prettier --write"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.4.6",

@@ -10,5 +10,10 @@ export default defineConfig({
     testTimeout: 30_000,
     hookTimeout: 60_000,
     include: ["tests/**/*.test.js"],
+    // Todo teste precisa ter ao menos uma asserção `expect` executada; evita
+    // que um teste passe por acidente quando um `expect` nunca roda.
+    expect: {
+      requireAssertions: true,
+    },
   },
 });
